@@ -33,14 +33,22 @@ it at once.
 | --- | --- |
 | Chrome | page and popover material, cards, raised controls, code blocks, text steps, accent, status colors |
 | Terminal | background, foreground, cursor, selection, ANSI 0–15 |
-| Syntax | `--tk-*`, the file editor's token colors |
-| Editor | `--ed-num`, `--ed-num-cur`, `--ed-caret`, `--ed-guide`, `--ed-bracket`, `--ed-link`, `--ed-thumb`, `--ed-diag-error`, `--ed-diag-info`, `--ed-git-mod`, `--ed-mark`, `--ed-hit` |
+| Syntax | `--tk-*`, the file editor's token colors, including the inserted and deleted diff text |
+| Editor | `--ed-fg`, `--ed-dim`, `--ed-num`, `--ed-num-cur`, `--ed-caret`, `--ed-ghost`, `--ed-bad`, `--ed-sel`, `--ed-guide`, `--ed-bracket`, `--ed-link`, `--ed-thumb`, `--ed-flash`, `--ed-occur`, `--ed-tick`, `--ed-fold`, `--ed-diag-error`, `--ed-diag-warn`, `--ed-diag-info`, `--ed-git-add`, `--ed-git-mod`, `--ed-git-del`, `--ed-mark`, `--ed-hit` |
 
 Every value carries the VS Code key it came from in `vscode.css`, so a color
 can be traced back to `dark_modern.json`, the `dark_plus.json` and
 `dark_vs.json` it includes, or the color-registry default in VS Code's
 workbench bundle. Nothing else is styled: Tern derives its own surfaces,
 radii, motion and light appearance.
+
+Five editor variables stay at Tern's derivation because VS Code sets no key
+for the thing they paint: `--ed-line` (the current line: Dark Modern leaves
+the fill null), `--ed-copied` (a copy flash), `--ed-drop` (a drop caret),
+`--ed-fold-bg` (a folded-region fill), `--ed-occur-tick` (an occurrence
+ruler tick), and the git line and word backgrounds `--ed-git-add-bg`,
+`--ed-git-mod-bg`, `--ed-git-del-bg`, `--ed-git-mod-word` and
+`--ed-git-del-word`.
 
 ## Notes
 
@@ -57,6 +65,11 @@ radii, motion and light appearance.
   sets `editor.lineHighlightBackground` to `null` and draws only a `#282828`
   outline, so the sheet leaves `--ed-line` at Tern's faint fill rather than
   painting that border color as a band.
+- **Blade.** Tern 0.9.27 and later highlight Blade templates, so `{{ … }}`,
+  `{{-- … --}}`, `@php … @endphp` and the directives (`@if`, `@foreach`,
+  `@include`) all carry tokens and take the file editor's colors. Before
+  0.9.27 Tern gave `.blade.php` the HTML tokenizer alone: those spans carried
+  no token and rendered as plain text, which no CSS variable could color.
 
 ## License
 

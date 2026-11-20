@@ -112,29 +112,55 @@ html[data-theme='dark'] {
 	--tk-link: #4daafc; /* textLink.activeForeground */
 	--tk-operator: #d4d4d4; /* keyword.operator */
 	--tk-punct: #d4d4d4; /* punctuation, unthemed */
+	--tk-inserted: #2ea043; /* editorGutter.addedBackground, the added diff text */
+	--tk-deleted: #f85149; /* editorGutter.deletedBackground, the removed diff text */
 
 	/*
 	 * The file editor's own colors, read from these variables as it paints.
+	 * Every one of the editor's variables is named here, even where Tern
+	 * would already derive the same value from the chrome and terminal
+	 * declarations above (--tv-fg, --tv-sel, --t4, --ok, --bad, --warn): the
+	 * declaration says which VS Code key the color came from, and a change to
+	 * the chrome cannot silently move an editor color.
+	 *
 	 * The diagnostics are the editor's, not the workbench's: VS Code paints
 	 * squiggles with the editor keys, which Dark Modern leaves at their
-	 * defaults rather than at errorForeground.
+	 * registry defaults rather than at errorForeground.
 	 */
+	--ed-fg: #cccccc; /* editor.foreground */
+	--ed-dim: #6e7681; /* editorLineNumber.foreground, the faded text step */
 	--ed-num: #6e7681; /* editorLineNumber.foreground */
 	--ed-num-cur: #cccccc; /* editorLineNumber.activeForeground */
 	--ed-caret: #aeafad; /* editorCursor.foreground */
+	--ed-ghost: #ffffff56; /* editorGhostText.foreground, 34% white */
+	--ed-bad: #f14c4c; /* editorError.foreground */
+	--ed-sel: #264f78; /* editor.selectionBackground */
+	--ed-guide: #404040; /* editorIndentGuide.background1 */
+	--ed-bracket: #888888; /* editorBracketMatch.border */
+	--ed-link: #4e94ce; /* editorLink.activeForeground */
+	--ed-thumb: #79797966; /* scrollbarSlider.background */
+	--ed-flash: #ffffff0b; /* editor.rangeHighlightBackground, the jump flash */
+	--ed-occur: #add6ff26; /* editor.selectionHighlightBackground, other occurrences */
+	--ed-tick: #d186167e; /* editorOverviewRuler.findMatchForeground */
+	--ed-fold: #808080; /* editor.foldPlaceholderForeground */
+	--ed-diag-error: #f14c4c; /* editorError.foreground */
+	--ed-diag-warn: #cca700; /* editorWarning.foreground */
+	--ed-diag-info: #59a4f9; /* editorInfo.foreground */
+	--ed-git-add: #2ea043; /* editorGutter.addedBackground */
+	--ed-git-mod: #0078d4; /* editorGutter.modifiedBackground */
+	--ed-git-del: #f85149; /* editorGutter.deletedBackground */
+	--ed-mark: #ea5c0055; /* editor.findMatchHighlightBackground */
+	--ed-hit: #9e6a03; /* editor.findMatchBackground */
 	/*
 	 * `--ed-line` is left alone. Tern fills the current line with it, while
 	 * Dark Modern sets editor.lineHighlightBackground to null and draws only
 	 * the #282828 editor.lineHighlightBorder outline, so the nearest match is
 	 * the kit's faint fill (--l1), not that border color painted as a band.
+	 *
+	 * `--ed-copied`, `--ed-drop`, `--ed-fold-bg`, `--ed-occur-tick` and the
+	 * git line and word backgrounds (`--ed-git-*-bg`, `--ed-git-*-word`) are
+	 * Tern's own constructs: VS Code sets no key for a copy flash, a drop
+	 * caret, a folded-region fill, an occurrence ruler tick or a tinted diff
+	 * line, so each keeps the kit's derivation.
 	 */
-	--ed-guide: #404040; /* editorIndentGuide.background1 */
-	--ed-bracket: #888888; /* editorBracketMatch.border */
-	--ed-link: #4e94ce; /* editorLink.activeForeground */
-	--ed-thumb: #79797966; /* scrollbarSlider.background */
-	--ed-diag-error: #f14c4c; /* editorError.foreground */
-	--ed-diag-info: #59a4f9; /* editorInfo.foreground */
-	--ed-git-mod: #0078d4; /* editorGutter.modifiedBackground */
-	--ed-mark: #ea5c0055; /* editor.findMatchHighlightBackground */
-	--ed-hit: #9e6a03; /* editor.findMatchBackground */
 }
