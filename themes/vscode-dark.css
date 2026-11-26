@@ -1,0 +1,267 @@
+/*
+ * VS Code Dark Modern palette for Tern, as a CSS theme.
+ *
+ * Every value comes from the VS Code this machine runs: its
+ * theme-defaults/themes/dark_modern.json and the dark_plus.json and
+ * dark_vs.json it includes, plus the color-registry defaults in its
+ * workbench bundle for the keys Dark Modern leaves alone. The comment beside
+ * a declaration names the key it came from. settings.json pins
+ * "workbench.colorTheme": "Dark Modern", with no color or token
+ * customizations above it.
+ *
+ * Tern reads a CSS theme from <config>/themes/<name>.css. Every declaration
+ * counts as !important and the sheet comes after Tern's own, so the plain
+ * declarations below beat the base theme's inline palette. The theme is dark
+ * by its color-scheme; the light appearance stays Tern's.
+ *
+ * Tern derives --page, --panel, --l1 to --l4, --ink2 to --ink4, --chip-bg,
+ * --well-line, --pop-bg, --topbar-bg, --sf-neutral and --tv-sel from the
+ * theme's source colors -- including the alpha steps that keep the Glass
+ * material translucent -- so tabs, panes, lists, dialogs, popovers and
+ * surfaces follow without a rule each.
+ *
+ * The --omp-* declarations are omp's text tokens, which Tern's chats,
+ * Markdown, diffs and status line read. They take the VS Code color for the
+ * same kind of text, so a tool title, a heading and a diff line match the
+ * editor.
+ */
+
+:root {
+	color-scheme: dark;
+
+	/*
+	 * Window chrome (#181818) around a #1f1f1f editor. --tn-page and --tn-pop
+	 * are the theme's own sources for the page and popover material, so the
+	 * derived --page, --pop-bg and --topbar-bg keep the alpha the theme gives
+	 * them and a Glass window stays translucent.
+	 */
+	--tn-page: #181818; /* sideBar/panel/statusBar/titleBar.background */
+	--tn-pop: #1f1f1f; /* menu.background, dropdown.listBackground */
+	--card: #202020; /* editorWidget.background */
+	--raise: #313131; /* input.background, dropdown.background */
+	--code-bg: #2b2b2b; /* textCodeBlock.background */
+	--tbl-head: #2b2b2b; /* textCodeBlock.background */
+
+	/* Text: foreground, then description, inactive and line-number steps. */
+	--ink: #cccccc;
+	--t1: #cccccc; /* editor.foreground */
+	--t2: #9d9d9d; /* descriptionForeground */
+	--t3: #868686; /* activityBar.inactiveForeground */
+	--t4: #6e7681; /* editorLineNumber.foreground */
+
+	/*
+	 * Accent, from the focus ring and button fill. VS Code paints a flat
+	 * #0078d4, not a gradient: both stops and the gradient face are that one
+	 * color, and --grad-ink is the white VS Code puts on it.
+	 */
+	--accent: #0078d4; /* focusBorder, button.background, progressBar.background */
+	--accent-ink: #4daafc; /* textLink.activeForeground */
+	--accent-fill: #0078d4; /* button.background, under white text */
+	--a1: #0078d4;
+	--a2: #0078d4;
+	--grad-ink: #ffffff; /* button.foreground */
+	--tn-grad-face: #0078d4; /* the flat face under --grad */
+
+	/* Status: added green, warning amber, error red, info blue. */
+	--ok: #2ea043; /* editorGutter.addedBackground */
+	--ok-fill: #268838; /* --ok darkened to carry white text */
+	--warn: #cca700; /* editorWarning.foreground */
+	--bad: #f85149; /* errorForeground */
+	--bad-fill: #d3443d; /* --bad darkened to carry white text */
+	--live: #59a4f9; /* editorInfo.foreground */
+	--live-fill: #4079ba; /* --live darkened to carry white text */
+
+	/* Terminal grid and selection. */
+	--tv-bg: #1f1f1f; /* editor.background, terminal.foreground's surface */
+	--tv-fg: #cccccc; /* terminal.foreground */
+	--tv-cur: #aeafad; /* editorCursor.foreground */
+	--tv-cur-ink: #1f1f1f; /* editor.background, the text under the cursor */
+	--tn-sel: #264f78; /* editor.selectionBackground */
+	--tv-sel-a: #264f78;
+	--tv-sel-b: #264f78;
+	--tv-sel: #264f78; /* editor.selectionBackground, drawn opaque as VS Code draws it */
+
+	/* Terminal ANSI, the dark defaults VS Code registers for terminal.ansi*. */
+	--ansi0: #000000;
+	--ansi1: #cd3131;
+	--ansi2: #0dbc79;
+	--ansi3: #e5e510;
+	--ansi4: #2472c8;
+	--ansi5: #bc3fbc;
+	--ansi6: #11a8cd;
+	--ansi7: #e5e5e5;
+	--ansi8: #666666;
+	--ansi9: #f14c4c;
+	--ansi10: #23d18b;
+	--ansi11: #f5f543;
+	--ansi12: #3b8eea;
+	--ansi13: #d670d6;
+	--ansi14: #29b8db;
+	--ansi15: #e5e5e5;
+
+	/*
+	 * Terminal search marks. VS Code paints the find-match highlight with
+	 * editor.findMatchHighlightBackground, the current match with
+	 * editor.findMatchBackground, and other occurrences with
+	 * editor.selectionHighlightBackground.
+	 */
+	--tv-m1: #ea5c0055; /* editor.findMatchHighlightBackground */
+	--tv-m2: #9e6a03; /* editor.findMatchBackground */
+	--tv-m3: #add6ff26; /* editor.selectionHighlightBackground */
+	--tv-hit: #9e6a03; /* editor.findMatchBackground */
+
+	/*
+	 * omp's text tokens, which Tern's chats, Markdown, diffs and status line
+	 * read. The comment names the VS Code key or token scope each one takes.
+	 */
+	--omp-accent: #0078d4; /* focusBorder */
+	--omp-borderAccent: #0078d4; /* focusBorder */
+	--omp-border: #3c3c3c; /* input.border */
+	--omp-borderMuted: #2b2b2b; /* panel.border */
+	--omp-dim: #6e7681; /* editorLineNumber.foreground */
+	--omp-muted: #9d9d9d; /* descriptionForeground */
+	--omp-text: #cccccc; /* editor.foreground */
+	--omp-success: #2ea043; /* editorGutter.addedBackground */
+	--omp-error: #f85149; /* errorForeground */
+	--omp-warning: #cca700; /* editorWarning.foreground */
+
+	--omp-mdHeading: #569cd6; /* markup.heading */
+	--omp-mdLink: #4daafc; /* textLink.foreground */
+	--omp-mdLinkUrl: #4daafc; /* textLink.foreground */
+	--omp-mdCode: #d0d0d0; /* textPreformat.foreground */
+	--omp-mdCodeBlock: #cccccc; /* editor.foreground */
+	--omp-mdCodeBlockBorder: #2b2b2b; /* textCodeBlock.background */
+	--omp-mdQuote: #9d9d9d; /* descriptionForeground */
+	--omp-mdQuoteBorder: #616161; /* textBlockQuote.border */
+	--omp-mdListBullet: #6796e6; /* punctuation.definition.list.begin.markdown */
+	--omp-mdHr: #21262d; /* textSeparator.foreground */
+
+	--omp-syntaxComment: #6a9955; /* comment */
+	--omp-syntaxKeyword: #569cd6; /* keyword */
+	--omp-syntaxString: #ce9178; /* string */
+	--omp-syntaxNumber: #b5cea8; /* constant.numeric */
+	--omp-syntaxFunction: #dcdcaa; /* entity.name.function, support.function */
+	--omp-syntaxVariable: #9cdcfe; /* variable, support.variable */
+	--omp-syntaxType: #4ec9b0; /* entity.name.type, support.class, support.type */
+	--omp-syntaxOperator: #d4d4d4; /* keyword.operator */
+	--omp-syntaxPunctuation: #d4d4d4; /* punctuation */
+
+	--omp-toolTitle: #cccccc; /* editor.foreground, bold */
+	--omp-toolOutput: #cccccc; /* editor.foreground */
+	--omp-toolDiffAdded: #2ea043; /* editorGutter.addedBackground */
+	--omp-toolDiffRemoved: #f85149; /* editorGutter.deletedBackground */
+	--omp-toolDiffContext: #9d9d9d; /* descriptionForeground */
+
+	--omp-thinkingText: #9d9d9d; /* descriptionForeground */
+	--omp-thinkingMinimal: #9d9d9d; /* descriptionForeground */
+	--omp-thinkingOff: #6e7681; /* editorLineNumber.foreground */
+	--omp-thinkingLow: #59a4f9; /* editorInfo.foreground */
+	--omp-thinkingMedium: #4daafc; /* textLink.activeForeground */
+	--omp-thinkingHigh: #cca700; /* editorWarning.foreground */
+	--omp-thinkingXhigh: #f85149; /* errorForeground */
+	--omp-thinkingMax: #f85149; /* errorForeground */
+
+	--omp-statusLineModel: #4daafc; /* textLink.activeForeground */
+	--omp-statusLinePath: #cccccc; /* statusBar.foreground */
+	--omp-statusLineCost: #2ea043; /* editorGutter.addedBackground */
+	--omp-statusLineContext: #59a4f9; /* editorInfo.foreground */
+	--omp-statusLineSubagents: #59a4f9; /* editorInfo.foreground */
+	--omp-statusLineGitClean: #2ea043; /* editorGutter.addedBackground */
+	--omp-statusLineGitDirty: #cca700; /* editorWarning.foreground */
+	--omp-statusLineStaged: #2ea043; /* editorGutter.addedBackground */
+	--omp-statusLineDirty: #cca700; /* editorWarning.foreground */
+	--omp-statusLineUntracked: #9d9d9d; /* descriptionForeground */
+	--omp-statusLineOutput: #9d9d9d; /* descriptionForeground */
+	--omp-statusLineSpend: #9d9d9d; /* descriptionForeground */
+	--omp-statusLineSep: #6e7681; /* editorLineNumber.foreground */
+
+	--omp-customMessageText: #cccccc; /* editor.foreground */
+	--omp-customMessageLabel: #4daafc; /* textLink.activeForeground */
+	--omp-userMessageText: #cccccc; /* editor.foreground */
+	--omp-bashMode: #cca700; /* editorWarning.foreground */
+	--omp-pythonMode: #59a4f9; /* editorInfo.foreground */
+	--omp-btwMode: #4daafc; /* textLink.activeForeground */
+
+	/*
+	 * Surface tones that Tern does not derive from the palette. --sf-c-info
+	 * and --sf-c-muted read --omp-syntaxType and --omp-muted first; the tone
+	 * itself (data-tone="info"/"muted") reads these.
+	 */
+	--sf-info: #59a4f9; /* editorInfo.foreground */
+	--sf-muted: #9d9d9d; /* descriptionForeground */
+
+	/*
+	 * Syntax. Tern maps a lexeme to one token, so a token that covers
+	 * several VS Code scopes takes the color most of them use: `keyword`
+	 * carries control flow as well as declarations and modifiers, and takes
+	 * the #569cd6 of the declarations.
+	 */
+	--tk-comment: #6a9955; /* comment */
+	--tk-doc: #6a9955; /* comment.block.documentation */
+	--tk-keyword: #569cd6; /* keyword, storage.type, storage.modifier */
+	--tk-function: #dcdcaa; /* entity.name.function, support.function */
+	--tk-variable: #9cdcfe; /* variable, support.variable */
+	--tk-property: #9cdcfe; /* entity.other.attribute-name, meta.object-literal.key */
+	--tk-string: #ce9178; /* string */
+	--tk-escape: #d7ba7d; /* constant.character.escape */
+	--tk-number: #b5cea8; /* constant.numeric */
+	--tk-constant: #569cd6; /* constant.language */
+	--tk-type: #4ec9b0; /* entity.name.type, support.class, support.type */
+	--tk-tag: #569cd6; /* entity.name.tag */
+	--tk-macro: #d4d4d4; /* support.macro, entity.name.macro: unthemed, so the text color */
+	--tk-heading: #569cd6; /* markup.heading */
+	--tk-link: #4daafc; /* textLink.activeForeground */
+	--tk-operator: #d4d4d4; /* keyword.operator */
+	--tk-punct: #d4d4d4; /* punctuation, unthemed */
+	--tk-inserted: #2ea043; /* editorGutter.addedBackground, the added diff text */
+	--tk-deleted: #f85149; /* editorGutter.deletedBackground, the removed diff text */
+
+	/*
+	 * The file editor's own colors, read from these variables as it paints.
+	 * Every one of the editor's variables is named here, even where Tern
+	 * would already derive the same value from the chrome and terminal
+	 * declarations above (--tv-fg, --tv-sel, --t4, --ok, --bad, --warn): the
+	 * declaration says which VS Code key the color came from, and a change to
+	 * the chrome cannot silently move an editor color.
+	 *
+	 * The diagnostics are the editor's, not the workbench's: VS Code paints
+	 * squiggles with the editor keys, which Dark Modern leaves at their
+	 * registry defaults rather than at errorForeground.
+	 */
+	--ed-fg: #cccccc; /* editor.foreground */
+	--ed-dim: #6e7681; /* editorLineNumber.foreground, the faded text step */
+	--ed-num: #6e7681; /* editorLineNumber.foreground */
+	--ed-num-cur: #cccccc; /* editorLineNumber.activeForeground */
+	--ed-caret: #aeafad; /* editorCursor.foreground */
+	--ed-ghost: #ffffff56; /* editorGhostText.foreground, 34% white */
+	--ed-bad: #f14c4c; /* editorError.foreground */
+	--ed-sel: #264f78; /* editor.selectionBackground */
+	--ed-guide: #404040; /* editorIndentGuide.background1 */
+	--ed-bracket: #888888; /* editorBracketMatch.border */
+	--ed-link: #4e94ce; /* editorLink.activeForeground */
+	--ed-thumb: #79797966; /* scrollbarSlider.background */
+	--ed-flash: #ffffff0b; /* editor.rangeHighlightBackground, the jump flash */
+	--ed-occur: #add6ff26; /* editor.selectionHighlightBackground, other occurrences */
+	--ed-tick: #d186167e; /* editorOverviewRuler.findMatchForeground */
+	--ed-fold: #808080; /* editor.foldPlaceholderForeground */
+	--ed-diag-error: #f14c4c; /* editorError.foreground */
+	--ed-diag-warn: #cca700; /* editorWarning.foreground */
+	--ed-diag-info: #59a4f9; /* editorInfo.foreground */
+	--ed-git-add: #2ea043; /* editorGutter.addedBackground */
+	--ed-git-mod: #0078d4; /* editorGutter.modifiedBackground */
+	--ed-git-del: #f85149; /* editorGutter.deletedBackground */
+	--ed-mark: #ea5c0055; /* editor.findMatchHighlightBackground */
+	--ed-hit: #9e6a03; /* editor.findMatchBackground */
+	/*
+	 * `--ed-line` is left alone. Tern fills the current line with it, while
+	 * Dark Modern sets editor.lineHighlightBackground to null and draws only
+	 * the #282828 editor.lineHighlightBorder outline, so the nearest match is
+	 * the kit's faint fill (--l1), not that border color painted as a band.
+	 *
+	 * `--ed-copied`, `--ed-drop`, `--ed-fold-bg` and the git line and word
+	 * backgrounds (`--ed-git-*-bg`, `--ed-git-*-word`) are Tern's own
+	 * constructs: VS Code sets no key for a copy flash, a drop caret, a
+	 * folded-region fill or a tinted diff line, so each keeps the kit's
+	 * derivation.
+	 */
+}
