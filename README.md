@@ -5,8 +5,8 @@ A [Tern](https://stencil.so/tern) CSS theme that paints Tern with VS Code's
 the terminal's search marks, the file editor's syntax colors and editor
 colors, and omp's chat, Markdown, diff and status-line colors.
 
-Tern 0.9.35 or later. The theme is dark-only; the light appearance stays
-Tern's. It runs no Lua and adds no plugin or window VM.
+Built and checked against Tern 0.9.41. The theme is dark-only; the light
+appearance stays Tern's. It runs no Lua and adds no plugin or window VM.
 
 ## Install
 
@@ -61,7 +61,8 @@ the theme is selected in the picker.
 | Syntax | `--tk-*`, the file editor's token colors |
 | Editor | `--ed-fg`, `--ed-dim`, `--ed-num`, `--ed-num-cur`, `--ed-caret`, `--ed-ghost`, `--ed-bad`, `--ed-sel`, `--ed-guide`, `--ed-bracket`, `--ed-link`, `--ed-thumb`, `--ed-flash`, `--ed-occur`, `--ed-tick`, `--ed-fold`, `--ed-diag-error`, `--ed-diag-warn`, `--ed-diag-info`, `--ed-git-add`, `--ed-git-mod`, `--ed-git-del`, `--ed-mark`, `--ed-hit` |
 | omp | `--omp-*`, the chat, Markdown, diff and status-line text tokens |
-| Surface tones | `--sf-info`, `--sf-muted` |
+| Files sidebar | `nav.ft` background from `--page`, rows and text from `--ink` |
+| Surface tones | `--sf-info`, `--sf-c-info`, `--sf-muted` |
 
 Every value carries the VS Code key it came from in
 `themes/vscode-dark.css`.
@@ -73,6 +74,14 @@ Every value carries the VS Code key it came from in
   Liquid Glass, the panel composites to about `#1d1d1d` instead of `#1f1f1f`;
   the exact value depends on the material, its opacity and the backdrop, so
   use a solid material when you want `#1f1f1f` on screen.
+- **Files sidebar.** Tern paints the sidebar with `--panel`, which follows
+  the terminal background; VS Code paints it `#181818` with `#cccccc` text.
+  The theme paints the sidebar with `--page` (so a Glass window keeps its
+  alpha) and sets the sidebar text color to `--ink`; rows inherit it, and
+  Tern's ignored, dimmed, current and git-status rows keep their own colors.
+- **Info spans.** Tern's `--sf-c-info` falls back to `--omp-syntaxType` (the
+  type color) before `--sf-info`; the theme sets it to the info blue so an
+  info span matches `editorInfo.foreground`, not a type name.
 - **Flat accent.** VS Code paints a flat `#0078d4`, not a gradient: both
   gradient stops and the gradient face are that color, so primary buttons are
   solid blue.

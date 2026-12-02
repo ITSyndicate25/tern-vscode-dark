@@ -188,6 +188,7 @@
 	 * itself (data-tone="info"/"muted") reads these.
 	 */
 	--sf-info: #59a4f9; /* editorInfo.foreground */
+	--sf-c-info: var(--sf-info); /* editorInfo.foreground, not --omp-syntaxType */
 	--sf-muted: #9d9d9d; /* descriptionForeground */
 
 	/*
@@ -264,4 +265,26 @@
 	 * folded-region fill or a tinted diff line, so each keeps the kit's
 	 * derivation.
 	 */
+}
+
+/*
+ * The files sidebar is chrome, not editor. Tern paints it with --panel, which
+ * follows the terminal background, while VS Code paints sideBar.background
+ * #181818 and sideBar.foreground #cccccc. Paint it with --page, the theme's
+ * page color at the material's alpha, and set the text color on the sidebar
+ * so row states keep their own: Tern's rows inherit the label color, and its
+ * ignored, dimmed, current and git-status rows set their own.
+ */
+nav.ft {
+	background-color: var(--page); /* sideBar.background */
+	color: var(--ink); /* sideBar.foreground */
+}
+
+/*
+ * Tern paints a normal row --t2; VS Code paints the sidebar text #cccccc.
+ * Ignored and dimmed rows keep their own steps, and a row's own label color
+ * (git status) still wins over the inherited one.
+ */
+nav.ft .ft-row:not(.ign):not(.dim) {
+	color: var(--ink); /* sideBar.foreground */
 }
